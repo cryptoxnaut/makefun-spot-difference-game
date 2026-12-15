@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Twins — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header id="topbar">
+    <div id="brand"><span id="brandMark">◐</span><div><h1>LANTERN TWINS</h1><p>spot the difference · twin pictures, hidden changes</p></div></div>
+    <nav id="sceneTabs" aria-label="Scenes"></nav>
+    <div id="topButtons">
+      <button id="helpBtn" title="Help (?)">? Help</button>
+      <button id="muteBtn" title="Mute (M)">♪ Sound</button>
+    </div>
+  </header>
+
+  <section id="hud" aria-live="polite">
+    <div class="hudBox big" id="remainBox"><span id="remainNum">8</span><label>remain</label></div>
+    <div class="hudBox"><span id="foundText">Found 0 / 8</span><label id="sceneName">Lantern Harbour</label></div>
+    <div id="pips" aria-label="Differences found"></div>
+    <div class="hudBox"><span id="timerText">0:00</span><label>time · wrong +5s</label></div>
+    <div class="hudBox"><span id="scoreText">0</span><label>score</label></div>
+    <div class="hudBox"><span id="mistakeText">✕ 0</span><label>mistakes</label></div>
+    <button id="hintBtn">💡 Hint <b id="hintCount">3</b></button>
+    <button id="restartBtn">↻ Restart</button>
+  </section>
+
+  <section id="stage">
+    <figure class="panelWrap" id="wrapL">
+      <figcaption><b>LEFT</b><span>original</span></figcaption>
+      <canvas id="panelL" width="600" height="540" tabindex="0" aria-label="Left picture. Click a difference."></canvas>
+    </figure>
+    <div id="versus">⇄<small>find<br>every<br>change</small></div>
+    <figure class="panelWrap" id="wrapR">
+      <figcaption><b>RIGHT</b><span>changed twin</span></figcaption>
+      <canvas id="panelR" width="600" height="540" tabindex="0" aria-label="Right picture. Click a difference."></canvas>
+    </figure>
+    <canvas id="lens" width="168" height="168" hidden></canvas>
+    <div id="toast" hidden></div>
+  </section>
+
+  <footer id="footbar">
+    <span>🖱 Click a difference on <b>either</b> picture</span>
+    <span>⌨ Arrows / WASD move ring · <b>Enter</b> mark · <b>H</b> hint · <b>Esc</b> pause</span>
+    <span>🔍 Hover to magnify</span>
+    <span id="streakText"></span>
+  </footer>
+
+  <div id="overlay">
+    <div id="card">
+      <div id="cardArt">🏮 ◐ 🏮</div>
+      <h2 id="cardTitle">Lantern Twins</h2>
+      <p id="cardText">Two harbour pictures look alike — but one twin has been quietly changed.
+      Hunt every difference before the lanterns dim. Click either picture to mark a find.</p>
+      <div id="cardStats"></div>
+      <div id="sceneCards"></div>
+      <div id="cardButtons">
+        <button id="primaryBtn" class="primary">▶ Start hunting</button>
+        <button id="secondaryBtn" hidden>Scene map</button>
+      </div>
+      <p id="cardKeys">Mouse or keyboard · H hint · M mute · ? help · wrong click +5 seconds</p>
+    </div>
+  </div>
+</main>
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
